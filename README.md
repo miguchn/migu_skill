@@ -33,7 +33,7 @@
 | 🏅 [**photo-travel-badge（旅行纪念珐琅徽章）**](#photo-travel-badge) | 保留旅行照中的主体、必要环境与地标文字，重新设计成有真实金属厚度的珐琅纪念徽章 |
 | 🎨 [**minimal-paper-cover（极简纸感手绘封面）**](#minimal-paper-cover) | 把照片或主题提炼成小主体、大留白、鲜明丙烯色块的纸感封面插画 |
 | 🛡️ [**safe-scout（调研保险协议）**](#safe-scout) | 国产模型后端做调研时，防内容审查污染：事前隔离、事中识别、事后救援，降低会话中断风险 |
-| 🔭 [**hv-analysis（横纵分析法·轻量快速版）**](#hv-analysis) | 想搞懂一个产品/项目/概念，丢给它，30-60 分钟出带实时来源的框架性调研报告 |
+| 🔭 [**hv-analysis-lite（横纵分析法·轻量快速版）**](#hv-analysis-lite) | 想搞懂一个产品/项目/概念，丢给它，30-60 分钟出带实时来源的框架性调研报告 |
 
 ---
 
@@ -42,15 +42,15 @@
 在 Claude Code、Codex 等支持 Agent Skills 的工具里，直接说：
 
 ```
-帮我安装这个 skill：https://github.com/miguchn/migu_skill/tree/main/hv-analysis
+帮我安装这个 skill：https://github.com/miguchn/migu_skill/tree/main/hv-analysis-lite
 ```
 
 支持技能安装的 Agent 可按其安装流程处理；目标目录和权限以工具自身说明为准。手动安装示例（先 clone 本仓库并进入仓库根目录）：
 
 ```bash
 mkdir -p ~/.claude/skills
-ln -s "$(pwd)/hv-analysis" ~/.claude/skills/   # Claude Code 示例，软链随仓库更新
-# 或 cp -r hv-analysis ~/.claude/skills/
+ln -s "$(pwd)/hv-analysis-lite" ~/.claude/skills/   # Claude Code 示例，软链随仓库更新
+# 或 cp -r hv-analysis-lite ~/.claude/skills/
 ```
 
 Agent 不支持 Skill 也没关系：把 `SKILL.md` 全文当项目规则文件或直接贴进对话使用；自动发现和工具能力取决于具体环境，效果不保证一致。
@@ -304,9 +304,9 @@ Create a minimal paper-textured cover from this photo
 <table>
 <tr><td>
 
-<a id="hv-analysis"></a>
+<a id="hv-analysis-lite"></a>
 
-### 🔭 hv-analysis（横纵分析法·轻量快速版）
+### 🔭 hv-analysis-lite（横纵分析法·轻量快速版）
 
 > *"纵向追时间深度，横向追同期广度，最终交汇出判断。"* —— 方法借鉴自 [数字生命卡兹克](https://github.com/KKKKhazix/khazix-skills) 开源的横纵分析法。原版产出 1-3 万字 + PDF 的重型深度报告；**本版是轻量完整版：30-60 分钟、结构化 Markdown、实时来源**——小但闭环完整。要重型报告请用原版。
 
@@ -339,7 +339,7 @@ Create a minimal paper-textured cover from this photo
 用横纵分析法调研一下
 ```
 
-→ [SKILL.md](./hv-analysis/SKILL.md)
+→ [SKILL.md](./hv-analysis-lite/SKILL.md)
 
 </td></tr>
 </table>

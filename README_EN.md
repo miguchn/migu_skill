@@ -33,7 +33,7 @@ Newest first by initial release. Updates to existing skills do not change their 
 | 🏅 [**photo-travel-badge**](#photo-travel-badge) | Preserve a travel photo's subject, supporting context, and landmark text in a physically rendered gold-metal enamel badge |
 | 🎨 [**minimal-paper-cover**](#minimal-paper-cover) | Distill a photo or theme into a paper-textured cover with a tiny subject, generous white space, and bold acrylic color blocks |
 | 🛡️ [**safe-scout (research insurance)**](#safe-scout) | Researching on content-moderated model backends to reduce session failures: isolate before, recognize during, rescue after |
-| 🔭 [**hv-analysis (quick edition)**](#hv-analysis) | Throw in a product / project / concept — get a framework-level research report with real-time sources in 30-60 minutes |
+| 🔭 [**hv-analysis-lite (quick edition)**](#hv-analysis-lite) | Throw in a product / project / concept — get a framework-level research report with real-time sources in 30-60 minutes |
 
 ---
 
@@ -42,15 +42,15 @@ Newest first by initial release. Updates to existing skills do not change their 
 In Claude Code, Codex, or any Agent-Skills-compatible tool, just say:
 
 ```
-Install this skill for me: https://github.com/miguchn/migu_skill/tree/main/hv-analysis
+Install this skill for me: https://github.com/miguchn/migu_skill/tree/main/hv-analysis-lite
 ```
 
 Agents with skill installation support can follow their own installation workflow; paths and permissions depend on the tool. Manual example (clone this repository and enter its root first):
 
 ```bash
 mkdir -p ~/.claude/skills
-ln -s "$(pwd)/hv-analysis" ~/.claude/skills/   # Claude Code example; symlink stays in sync
-# or: cp -r hv-analysis ~/.claude/skills/
+ln -s "$(pwd)/hv-analysis-lite" ~/.claude/skills/   # Claude Code example; symlink stays in sync
+# or: cp -r hv-analysis-lite ~/.claude/skills/
 ```
 
 No skill support? Paste the `SKILL.md` content as project rules or straight into the chat — automatic discovery and tool access depend on the environment, so results may differ.
@@ -296,9 +296,9 @@ Or say explicitly: use the safe-scout protocol for this research task
 <table>
 <tr><td>
 
-<a id="hv-analysis"></a>
+<a id="hv-analysis-lite"></a>
 
-### 🔭 hv-analysis (quick edition)
+### 🔭 hv-analysis-lite (quick edition)
 
 > *"Vertical for depth in time, horizontal for breadth in peers — judgment emerges at the intersection."* — Method borrowed from [Khazix's](https://github.com/KKKKhazix/khazix-skills) open-source Horizontal-Vertical Analysis. The original ships 10k-30k-word PDF deep reports; **this edition is the lightweight-complete version: 30-60 minutes, structured Markdown, real-time sources** — small, but a full closed loop. For heavy reports, use the original.
 
@@ -328,10 +328,10 @@ Want to truly understand a product / project / technology / concept? Throw it in
 Research the MoneyPrinterTurbo project
 Do a competitive analysis on this
 What's the real story behind this product
-Run an hv-analysis on X
+Run an hv-analysis-lite on X
 ```
 
-→ [SKILL.md](./hv-analysis/SKILL.md)
+→ [SKILL.md](./hv-analysis-lite/SKILL.md)
 
 </td></tr>
 </table>

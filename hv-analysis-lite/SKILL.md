@@ -1,6 +1,9 @@
 ---
-name: hv-analysis
-description: "Use when the user wants a systematic dual-axis brief on a product, company, concept, or public figure, with real-time sources and structured Markdown, not a 10k-word PDF. Triggers: 调研一下, 竞品分析, 横纵分析, 这个产品/公司/概念是怎么回事, hv-analysis. A single fact or a definition is answered directly and does not start the full brief."
+name: hv-analysis-lite
+slug: hv-analysis-lite
+displayName: "横纵分析法·轻量快速版"
+version: 1.0.0
+description: "Use when the user wants a systematic dual-axis brief on a product, company, concept, or public figure, with real-time sources and structured Markdown, not a 10k-word PDF. Triggers: 调研一下, 竞品分析, 横纵分析, 这个产品/公司/概念是怎么回事, hv-analysis-lite. A single fact or a definition is answered directly and does not start the full brief."
 ---
 
 # 横纵分析法 · 轻量完整版
