@@ -306,7 +306,7 @@ Want to truly understand a product / project / technology / concept? Throw it in
 
 **What's different here**
 
-- **Lightweight but complete loop**: real-time search layer (two-track search lists + mandatory arXiv for academic subjects + primary-source priority + 12-month freshness hard rule) → dual-axis analysis → intersection judgment → structured Markdown delivery → 5-point QC, done in 30-60 minutes
+- **Lightweight but complete loop**: real-time search with a two-wave cap (four parallel searches, then a second wave only for gaps that would change the conclusion; arXiv only for academic subjects; 12-month freshness for current facts, earliest primary sources for origin) → dual-axis analysis → intersection judgment → structured Markdown → QC. A full brief can still take a while to write; extra search rounds do not make it longer
 - **Open-source subjects go through structured gh metadata** (stars / activity / license / releases) instead of README-reading — more noise-resistant, earned in our own scout-research practice
 - Path dependency asked once on the vertical axis, never repeated at synthesis
 - 1-3 future paths as the case demands, no padding

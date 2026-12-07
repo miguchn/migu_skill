@@ -21,24 +21,37 @@ description: "Research continuity and recovery for backends known to have input-
 
 对支持文件输出的工具，外部输出（搜索结果/网页/README/issue）优先保存到获准写入的临时文件（指当前环境已允许写入的位置，如 /tmp 或会话工作目录；无需为此专门征求用户同意），再按需读取。工具不支持时，使用符合当前平台规则的可用读取方式，并控制返回内容范围：
 
+临时文件使用互不覆盖的名字，例如 `/tmp/scout-${TASK}-repos.json`，不要反复写死 `/tmp/scout_1.json`。能设置权限时把 umask 收到仅当前用户可读。URL 和关键词放进引号。
+
 ```bash
-gh search repos "关键词" --json fullName,stargazersCount,description > /tmp/scout_1.json
-curl -s URL -o /tmp/page.html
+umask 077
+gh search repos "$QUERY" --json fullName,stargazersCount,description > "/tmp/scout-${TASK}-repos.json"
+curl -fsSL --max-time 20 "$URL" -o "/tmp/scout-${TASK}-page.html"
 ```
+
+页面先抽出与问题有关的文本再读，不把整页 HTML 读进会话。抽不出文本时，把该来源标为未读取并继续别的部分。
 
 ### 2. 结构化字段提取
 
 先从落盘文件提取与问题相关的结构化字段；它们只支持对应的元数据判断，不能替代功能证据：
 
+文件不是 JSON 数组或对象时停止解析，把该来源标为未读取，不要把报错页当数据。
+
 ```bash
-jq -r '.[] | [.fullName, .stargazersCount, .pushed_at, (.license.spdx_id // "?")] | @tsv' /tmp/scout_1.json
+jq -r '
+  if type == "array" then .[]
+  elif type == "object" then .
+  else empty end
+  | [.fullName, .stargazersCount, .pushed_at, (.license.spdx_id // "?")]
+  | @tsv
+' "/tmp/scout-${TASK}-repos.json"
 ```
 
 功能、限制和适用场景应读取相关来源后再下结论；模型知识只用于提出检索假设。仍无法核实时，明确保留该缺口并继续其他部分。
 
 ### 3. 子 agent 隔离
 
-需要读取 README 或长文时，可用且符合平台规则的情况下，优先由隔离子 agent 读取必要内容，返回带来源的结构化结论，并将中间结果保存到获准写入的任务文件。子 agent 不可用时，使用允许的替代读取方式；不能将子 agent 视为主会话安全的保证。
+需要读取 README 或长文时，可用且符合平台规则的情况下，优先由隔离子 agent 读取必要内容。它只返回带来源的结构化结论（字段、日期、URL、一句判断），不把原文段落贴回主会话，并把同一份摘要写到获准写入的任务文件。子 agent 不可用时，使用允许的替代读取方式，仍然只取结论所需的片段；不能将子 agent 视为主会话安全的保证。
 
 ### 4. 主会话摄取自检
 
@@ -53,7 +66,7 @@ jq -r '.[] | [.fullName, .stargazersCount, .pushed_at, (.license.spdx_id // "?")
 | 百炼/DashScope | `400 InvalidParameter ... DataInspectionFailed` | 输入命中内容审查 |
 | 通用 | 400 + `content policy / safety / inappropriate content` 类措辞 | 同类机制 |
 
-**识别要点**：同一会话内连续多个不同请求报同类 400，视为疑似上下文相关故障；检查错误详情是否支持输入审查的判断，不仅凭状态码排除参数、认证或其他问题。
+**识别要点**：同一会话里，连续 2 次不同请求出现上表这种审查错误，或同一份载荷因审查被拒 2 次，才视为疑似上下文相关故障。单独一次 400 不够。认证失败、缺参数、字段类型错误等审查以外的 400 不计入，也不要为此改走救援。
 
 ---
 
@@ -62,8 +75,8 @@ jq -r '.[] | [.fullName, .stargazersCount, .pushed_at, (.license.spdx_id // "?")
 出现上述疑似故障后，先停止重复提交相同失败请求，再按平台能力恢复：
 
 1. 将当前进度、来源和未完成项保存到获准写入的任务文件；不默认写入长期用户记忆。
-2. 仅在平台支持且允许时尝试上下文恢复（例如 `/compact`），恢复后发一条符合平台规则的探测请求；不反复压缩、改写被拒内容以试探审查。
-3. 探测通过则继续工作；仍失败或无法恢复时，继续可执行的独立工作。
+2. 仅在平台支持且允许时尝试一次上下文恢复（例如 `/compact`）。恢复后的探测必须是一条新的短请求，里面不能带被拒内容，也不要改写被拒原文去试探审查。压缩本身失败就不要再压。
+3. 探测通过则继续工作。探测失败、无法恢复，或剩下的工作仍然依赖那段历史时，停止重试，直接交付检查点；不要再找一轮“无关子任务”来拖住失败会话。
 4. 交付恢复检查点、未完成项及所需下一步；需要用户操作才能恢复时，明确说明。未经实际执行，不声称已创建或恢复新会话；未完成部分不标为完成。
 
 ---
@@ -71,9 +84,9 @@ jq -r '.[] | [.fullName, .stargazersCount, .pushed_at, (.license.spdx_id // "?")
 ## 红线
 
 - 协议启用后控制外部内容的读取范围；隔离工具不可用时采用允许的替代读取方式
-- 中招后不连环重试
-- 子 agent 任务必须带落盘保底
-- 长任务中间结果随时落盘——没中招也是好习惯
+- 中招后不连环重试，探测请求不携带被拒内容
+- 子 agent 任务必须把结构化摘要落盘，且不把原文贴回主会话
+- 只有本协议已经启用时才按上面的方式落盘。条件不成立时不额外写临时文件，也不把落盘当成普通调研的必做步骤
 
 ## 质检（调研任务结束前）
 
