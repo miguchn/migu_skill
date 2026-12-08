@@ -1,9 +1,11 @@
 ---
 name: hv-analysis-lite
-slug: hv-analysis-lite
-displayName: "横纵分析法·轻量快速版"
-version: 1.0.0
 description: "Use when the user wants a systematic dual-axis brief on a product, company, concept, or public figure, with real-time sources and structured Markdown, not a 10k-word PDF. Triggers: 调研一下, 竞品分析, 横纵分析, 这个产品/公司/概念是怎么回事, hv-analysis-lite. A single fact or a definition is answered directly and does not start the full brief."
+license: MIT
+compatibility: "Full reports require live web search and access to source pages. Open-source project research also needs GitHub metadata access via gh or the GitHub API."
+metadata:
+  displayName: "横纵分析法·轻量快速版"
+  version: "1.0.0"
 ---
 
 # 横纵分析法 · 轻量完整版
@@ -56,7 +58,7 @@ description: "Use when the user wants a systematic dual-axis brief on a product,
 
 ### 工具适配
 
-- **WebSearch** 发现来源；**WebFetch** 只打开会支撑或推翻关键事实的 URL
+- 用网页搜索发现来源，只打开能支撑或推翻关键事实的网页
 - **arXiv** 的查询参数要做 URL 编码。先看标题和日期；只有那篇论文会改变结论才读正文，不把 10 篇摘要灌进上下文
 - 页面只留下与结论有关的日期、数字、原句和 URL，不读取整页 HTML
 - 结构化元数据比读 README 更抗噪音；仓库不存在或接口失败时标明未核实，不用记忆里的 star 数填空

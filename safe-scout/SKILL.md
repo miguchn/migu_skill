@@ -1,6 +1,8 @@
 ---
 name: safe-scout
 description: "Research continuity and recovery for backends known to have input-inspection failures, or sessions showing matching errors such as DataInspectionFailed. Ordinary research, web fetching, or README reading alone does not trigger this skill."
+license: MIT
+compatibility: "Requires a backend with the described input-inspection failure and authorized research tools. File-based steps need writable task storage. Shell and gh, curl, and jq are needed only for the command examples. Isolated sub-agents and context recovery are optional."
 ---
 
 # safe-scout · 调研任务保险协议

@@ -1,6 +1,8 @@
 ---
 name: palette-postcard
 description: Create one spacious 2:3 travel palette postcard per uploaded photo, combining a faithful source-photo panel, a selective watercolor field study, restrained archive text, and exactly three source-derived hand-painted swatches. Use for travel color-card posters, photo-and-watercolor field notes, or collectible postcard studies. Not for collages, generic palette infographics, simple watercolor filters, or pixel-exact source compositing.
+license: MIT
+compatibility: "Requires image generation or editing that accepts uploaded photos as visual references."
 ---
 
 # 高级旅行色卡水彩研究海报

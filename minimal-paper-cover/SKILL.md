@@ -1,6 +1,8 @@
 ---
 name: minimal-paper-cover
 description: Create a minimal paper-textured hand-painted cover illustration from a photo or theme. Use when the user wants a small, highly distilled subject, large white space, delicate imperfect lines, and 2-4 bold acrylic color blocks. Not for faithful photo reproduction, line-art conversion, watercolor, crayon, glossy digital art, 3D, or detailed full-frame scenes.
+license: MIT
+compatibility: "Requires image generation. Photo-based requests need a tool that can use the uploaded photo as a visual reference."
 ---
 
 # 极简纸感手绘封面

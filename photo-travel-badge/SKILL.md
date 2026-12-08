@@ -1,6 +1,8 @@
 ---
 name: photo-travel-badge
 description: Turn a travel photo into a spacious 3:2 gold-metal and enamel souvenir badge that preserves the subject's distinctive shape, supporting context, colors, and identity-bearing source text. Use when the user wants a physical collectible badge, optionally with user-supplied text at the bottom. Not for flat stickers, 2D vectors, cartoons, or full-frame scene recreation.
+license: MIT
+compatibility: "Requires image generation or editing that accepts uploaded photos as visual references."
 ---
 
 # 旅行纪念珐琅徽章

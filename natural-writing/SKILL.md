@@ -1,6 +1,7 @@
 ---
 name: natural-writing
-description: 润色中文文章、帖子和报告中的模板腔，让表达自然、清楚，保留事实、判断和作者声音。用户要求“去 AI 味”“说人话”“太模板”“自然一点”或“改得像本人”时使用。不用于判断文本是否由 AI 生成，也不代替事实核查或逐字翻译。
+description: 润色中文文章、帖子和报告中的模板腔，让表达自然、清楚，保留事实、判断和作者声音。用户要求“去 AI 味”“说人话”“太模板”“自然一点”或“改得像本人”时使用。不用于判断文本是否由 AI 生成，也不代替事实核查或逐字翻译。 Use when asked to make Chinese writing sound more natural while preserving the author’s voice and meaning.
+license: MIT
 ---
 
 # 自然写作

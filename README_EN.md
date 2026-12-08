@@ -48,6 +48,11 @@ Install this skill for me: https://github.com/miguchn/migu_skill/tree/main/hv-an
 Agents with skill installation support can follow their own installation workflow; paths and permissions depend on the tool. Manual example (clone this repository and enter its root first):
 
 ```bash
+# Shared user-level directory for Codex, Cursor, GitHub Copilot, and Gemini CLI
+mkdir -p ~/.agents/skills
+cp -R hv-analysis-lite ~/.agents/skills/
+
+# Claude Code user-level directory
 mkdir -p ~/.claude/skills
 ln -s "$(pwd)/hv-analysis-lite" ~/.claude/skills/   # Claude Code example; symlink stays in sync
 # or: cp -r hv-analysis-lite ~/.claude/skills/

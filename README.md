@@ -48,6 +48,11 @@
 支持技能安装的 Agent 可按其安装流程处理；目标目录和权限以工具自身说明为准。手动安装示例（先 clone 本仓库并进入仓库根目录）：
 
 ```bash
+# Codex、Cursor、GitHub Copilot、Gemini CLI 的通用用户级目录
+mkdir -p ~/.agents/skills
+cp -R hv-analysis-lite ~/.agents/skills/
+
+# Claude Code 用户级目录
 mkdir -p ~/.claude/skills
 ln -s "$(pwd)/hv-analysis-lite" ~/.claude/skills/   # Claude Code 示例，软链随仓库更新
 # 或 cp -r hv-analysis-lite ~/.claude/skills/
